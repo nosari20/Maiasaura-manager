@@ -92,6 +92,9 @@ public sealed class HostileCardTests : IDisposable
     {
         Link("Linked");
         Assert.Empty(Card.Open(CardDir).Load().Children);
+        var fs = new RealCardFs(CardDir);
+        Assert.Throws<IOException>(() => fs.FileExists(Path.Combine(CardDir, "Linked", "mine.mp3")));
+        Assert.Throws<IOException>(() => fs.DirExists(Path.Combine(CardDir, "Linked", "deeper")));
 
         Journal(("m00000", @"Linked\evil.mp3", false));
         File.WriteAllText(Path.Combine(StagingDir, "m00000"), "evil");

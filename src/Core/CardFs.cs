@@ -42,18 +42,22 @@ public sealed class RealCardFs(string root) : ICardFs
     private string Checked(string path)
     {
         var full = Path.GetFullPath(path);
-        for (var p = full; !p.Equals(_root, StringComparison.OrdinalIgnoreCase)
-                           && !p.Equals(_root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase); p = Path.GetDirectoryName(p)!)
+        var top = _root + Path.DirectorySeparatorChar;
+        if (full.Equals(_root, StringComparison.OrdinalIgnoreCase)) return full;
+        if (!full.StartsWith(top, StringComparison.OrdinalIgnoreCase)) throw new IOException(Strings.Get("NotOnCard", path));
+        // From the card down, so that Windows is never asked about something behind a link.
+        var at = top;
+        foreach (var part in full[top.Length..].Split(Path.DirectorySeparatorChar, StringSplitOptions.RemoveEmptyEntries))
         {
-            if (!p.StartsWith(_root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) || IsLink(new DirectoryInfo(p)))
-                throw new IOException(Strings.Get("NotOnCard", path));
+            at = Path.Combine(at, part);
+            if (IsLink(new DirectoryInfo(at))) throw new IOException(Strings.Get("NotOnCard", path));
         }
         return full;
     }
 
-    // Cloud files also have the ReparsePoint attribute but no target. They are not links.
+    /// <summary>Any kind of redirection counts, even one whose target cannot be read. Attributes are -1 if nothing is there.</summary>
     private static bool IsLink(FileSystemInfo e) =>
-        (int)e.Attributes != -1 && e.Attributes.HasFlag(FileAttributes.ReparsePoint) && e.LinkTarget is not null;
+        (int)e.Attributes != -1 && e.Attributes.HasFlag(FileAttributes.ReparsePoint);
 
     public IReadOnlyList<Entry> List(string dir) =>
         // AttributesToSkip = 0: hidden files matter too, because they occupy directory slots.
@@ -62,8 +66,8 @@ public sealed class RealCardFs(string root) : ICardFs
             .Where(e => !IsLink(e))
             .Select(e => new Entry(e.Name, e is DirectoryInfo)).ToList();
 
-    public bool FileExists(string path) => File.Exists(path);
-    public bool DirExists(string path) => Directory.Exists(path);
+    public bool FileExists(string path) => File.Exists(Checked(path));
+    public bool DirExists(string path) => Directory.Exists(Checked(path));
     public void CreateDir(string path) => Directory.CreateDirectory(Checked(path));
     public void CreateEmptyFile(string path) => File.Create(Checked(path)).Dispose();
 
