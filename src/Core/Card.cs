@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.RegularExpressions;
 
 namespace MaiaManager.Core;
 
@@ -69,7 +70,10 @@ public sealed class Card(string root, ICardFs fs)
         var journal = Path.Combine(_staging, JournalName);
         if (fs.FileExists(journal))
         {
-            foreach (var i in JsonSerializer.Deserialize<List<Item>>(fs.ReadText(journal)) ?? [])
+            var items = JsonSerializer.Deserialize<List<Item>>(fs.ReadText(journal)) ?? [];
+            // Check everything before moving anything: the card may have been prepared by someone else.
+            if (!items.All(IsSafe)) throw new InvalidDataException(Strings.Get("BadJournal", Staging));
+            foreach (var i in items)
             {
                 var staged = Path.Combine(_staging, i.Staged);
                 if (!(i.IsDir ? fs.DirExists(staged) : fs.FileExists(staged))) continue;
@@ -84,6 +88,17 @@ public sealed class Card(string root, ICardFs fs)
         fs.Delete(_staging, true);
         RemoveFillers(root);
         return true;
+    }
+
+    /// <summary>True if a journal entry is one that <see cref="Save"/> could have written, and stays on the card.</summary>
+    private static bool IsSafe(Item? i)
+    {
+        if (i?.Staged is null || i.Final is null || !Regex.IsMatch(i.Staged, @"\A[mn][0-9]{5,9}\z")) return false;
+        // Windows drops dots and spaces at the end of a name, so ".. " could still mean "..".
+        if (i.Final.Split('\\', '/').Any(part => part.TrimEnd('.', ' ').Length == 0 || part.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0))
+            return false;
+        return i.IsDir || i.Final.EndsWith(".mp3", StringComparison.OrdinalIgnoreCase)
+                       || i.Final.EndsWith(".mp0", StringComparison.OrdinalIgnoreCase);
     }
 
     private void EnsureDir(string dir)

@@ -16,6 +16,7 @@
   <data name="BackingUpCard" xml:space="preserve"><value>Sauvegarde de la carte</value></data>
   <data name="BackupCard" xml:space="preserve"><value>Sauvegarder la carte sur ce PC</value></data>
   <data name="BackupFailed" xml:space="preserve"><value>La sauvegarde a échoué : {0}</value></data>
+  <data name="BadJournal" xml:space="preserve"><value>L'enregistrement inachevé dans le dossier {0} ne semble pas venir de cette application : rien n'a été déplacé.</value></data>
   <data name="Cancel" xml:space="preserve"><value>Annuler</value></data>
   <data name="CancelCountdown" xml:space="preserve"><value>Arrêter le décompte</value></data>
   <data name="CannotConvert" xml:space="preserve"><value>Windows n'a pas pu convertir : {0}.</value></data>
@@ -85,6 +86,7 @@
   <data name="NoSpace" xml:space="preserve"><value>Pas assez de place sur la carte : {0} Mo nécessaires, {1} Mo libres. Retirez des titres et enregistrez, puis ajoutez les nouveaux.</value></data>
   <data name="NoVoice" xml:space="preserve"><value>Aucune voix n'est installée dans Windows. Ajoutez-en une dans Paramètres &gt; Heure et langue &gt; Voix.</value></data>
   <data name="NotAdded" xml:space="preserve"><value>Non ajouté : {0}. Seuls les fichiers {1} sont acceptés.</value></data>
+  <data name="NotOnCard" xml:space="preserve"><value>{0} est un lien ou se trouve hors de la carte.</value></data>
   <data name="NotSaved" xml:space="preserve"><value>Non enregistré : {0}</value></data>
   <data name="NotSavedYet" xml:space="preserve"><value>Pas encore enregistré</value></data>
   <data name="NowPositionFull" xml:space="preserve"><value>{0} sur {1}  ·  {2}  ·  Volume {3}</value></data>

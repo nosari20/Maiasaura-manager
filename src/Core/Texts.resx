@@ -16,6 +16,7 @@
   <data name="BackingUpCard" xml:space="preserve"><value>Backing up the card</value></data>
   <data name="BackupCard" xml:space="preserve"><value>Back up the card to this PC</value></data>
   <data name="BackupFailed" xml:space="preserve"><value>The backup failed: {0}</value></data>
+  <data name="BadJournal" xml:space="preserve"><value>The unfinished save in the folder {0} does not look like one made by this app, so nothing was moved.</value></data>
   <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="CancelCountdown" xml:space="preserve"><value>Cancel countdown</value></data>
   <data name="CannotConvert" xml:space="preserve"><value>Windows could not convert: {0}.</value></data>
@@ -85,6 +86,7 @@
   <data name="NoSpace" xml:space="preserve"><value>Not enough space on the card: {0} MB needed, {1} MB free. Remove some songs and save, then add the new ones.</value></data>
   <data name="NoVoice" xml:space="preserve"><value>Windows has no voice installed. Add one in Settings &gt; Time &amp; language &gt; Speech.</value></data>
   <data name="NotAdded" xml:space="preserve"><value>Not added: {0}. Only {1} files can be used.</value></data>
+  <data name="NotOnCard" xml:space="preserve"><value>{0} is a link or is outside the card.</value></data>
   <data name="NotSaved" xml:space="preserve"><value>Not saved: {0}</value></data>
   <data name="NotSavedYet" xml:space="preserve"><value>Not saved yet</value></data>
   <data name="NowPositionFull" xml:space="preserve"><value>{0} of {1}  ·  {2}  ·  Volume {3}</value></data>
