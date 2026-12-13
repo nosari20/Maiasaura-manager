@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AddSongs" xml:space="preserve"><value>Add songs</value></data>
+  <data name="AddTo" xml:space="preserve"><value>Add to {0}</value></data>
+  <data name="AddingSongs" xml:space="preserve"><value>Adding songs</value></data>
+  <data name="AllHaveIntro" xml:space="preserve"><value>Every folder with songs already has a voice intro.</value></data>
+  <data name="AndMore" xml:space="preserve"><value>{0} and {1} more</value></data>
+  <data name="Arranging" xml:space="preserve"><value>Arranging {0}</value></data>
+  <data name="ArrangingSongs" xml:space="preserve"><value>Arranging songs</value></data>
+  <data name="BackedUp" xml:space="preserve"><value>Backed up to {0}</value></data>
+  <data name="BackingUp" xml:space="preserve"><value>Backing up {0}</value></data>
+  <data name="BackingUpCard" xml:space="preserve"><value>Backing up the card</value></data>
+  <data name="BackupCard" xml:space="preserve"><value>Back up the card to this PC</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>The backup failed: {0}</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="CancelCountdown" xml:space="preserve"><value>Cancel countdown</value></data>
+  <data name="CannotConvert" xml:space="preserve"><value>Windows could not convert: {0}.</value></data>
+  <data name="CannotPlay" xml:space="preserve"><value>This cannot be played: {0}</value></data>
+  <data name="Card" xml:space="preserve"><value>Card</value></data>
+  <data name="CardOutsideFolders" xml:space="preserve"><value>Card (outside folders)</value></data>
+  <data name="CardRemoved" xml:space="preserve"><value>The card was removed before you saved, so the last changes are lost.</value></data>
+  <data name="CardUnreadable" xml:space="preserve"><value>The card could not be read: {0}</value></data>
+  <data name="CheckingOrder" xml:space="preserve"><value>Checking the order</value></data>
+  <data name="ChooseFile" xml:space="preserve"><value>Choose file</value></data>
+  <data name="ChooseFileFirst" xml:space="preserve"><value>Choose a file first.</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="ConversionFailed" xml:space="preserve"><value>Windows cannot convert this audio to mp3 ({0}).</value></data>
+  <data name="CopyIncomplete" xml:space="preserve"><value>The copy of "{0}" is incomplete.</value></data>
+  <data name="CopyTo" xml:space="preserve"><value>Copy to</value></data>
+  <data name="Copying" xml:space="preserve"><value>Copying {0}</value></data>
+  <data name="Create" xml:space="preserve"><value>Create</value></data>
+  <data name="CreateIntro" xml:space="preserve"><value>Create intro</value></data>
+  <data name="CreatingIntros" xml:space="preserve"><value>Creating voice intros</value></data>
+  <data name="CutEnd" xml:space="preserve"><value>Cut the end</value></data>
+  <data name="CutStart" xml:space="preserve"><value>Cut the start</value></data>
+  <data name="Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="DeleteFolder" xml:space="preserve"><value>Delete folder</value></data>
+  <data name="DeleteFolderAsk" xml:space="preserve"><value>Delete {0}?</value></data>
+  <data name="DeleteFolderText" xml:space="preserve"><value>Its songs ({0}) leave the card when you save. Songs already on the card are first copied to Documents\MAIASAURA backups.</value></data>
+  <data name="Discard" xml:space="preserve"><value>Discard</value></data>
+  <data name="DiscardAsk" xml:space="preserve"><value>Discard your changes?</value></data>
+  <data name="DiscardText" xml:space="preserve"><value>The changes to the current card have not been saved.</value></data>
+  <data name="DontSave" xml:space="preserve"><value>Don't save</value></data>
+  <data name="DropHere" xml:space="preserve"><value>Drop audio files here, or use Add songs.</value></data>
+  <data name="Eject" xml:space="preserve"><value>Eject</value></data>
+  <data name="EjectBusy" xml:space="preserve"><value>Windows is still using the card. Wait a moment and eject again.</value></data>
+  <data name="EjectDone" xml:space="preserve"><value>You can unplug the card now.</value></data>
+  <data name="EjectFailed" xml:space="preserve"><value>Windows could not eject the card: {0}</value></data>
+  <data name="FileExample" xml:space="preserve"><value>For example a voice memo from your phone.</value></data>
+  <data name="Folders" xml:space="preserve"><value>Folders</value></data>
+  <data name="GetReady" xml:space="preserve"><value>Get ready…</value></data>
+  <data name="InsertCard" xml:space="preserve"><value>Insert the MAIASAURA card</value></data>
+  <data name="InsertCardText" xml:space="preserve"><value>Put it in its small USB adapter and plug that into this PC. It appears here by itself.</value></data>
+  <data name="IntroFailed" xml:space="preserve"><value>The voice intro could not be created: {0}</value></data>
+  <data name="IntroForAll" xml:space="preserve"><value>Add a voice intro to every folder without one</value></data>
+  <data name="IntroNone" xml:space="preserve"><value>No voice intro. The player starts directly with the first song.</value></data>
+  <data name="IntroReady" xml:space="preserve"><value>Voice intro ready. It plays first once you save.</value></data>
+  <data name="IntroSaved" xml:space="preserve"><value>Voice intro plays first in this folder.</value></data>
+  <data name="IntroTitle" xml:space="preserve"><value>Voice intro for {0}</value></data>
+  <data name="IntrosCreated" xml:space="preserve"><value>Intros created: {0}, with the voice {1}. Listen to them, then save.</value></data>
+  <data name="Language" xml:space="preserve"><value>Language</value></data>
+  <data name="LanguageWindows" xml:space="preserve"><value>Same as Windows</value></data>
+  <data name="Listen" xml:space="preserve"><value>Listen</value></data>
+  <data name="ManualNote" xml:space="preserve"><value>Based on the manual. The manual does not say what happens at the end of a folder, so your player may differ there.</value></data>
+  <data name="MicBlocked" xml:space="preserve"><value>Windows blocks the microphone. Allow desktop apps in Settings &gt; Privacy &gt; Microphone.</value></data>
+  <data name="ModeFile" xml:space="preserve"><value>Audio file</value></data>
+  <data name="ModeRecord" xml:space="preserve"><value>Record</value></data>
+  <data name="ModeVoice" xml:space="preserve"><value>Computer voice</value></data>
+  <data name="MoreFolderActions" xml:space="preserve"><value>More folder actions</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>Move down</value></data>
+  <data name="MoveFolderDown" xml:space="preserve"><value>Move folder down</value></data>
+  <data name="MoveFolderUp" xml:space="preserve"><value>Move folder up</value></data>
+  <data name="MoveTo" xml:space="preserve"><value>Move to</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>Move up</value></data>
+  <data name="Name" xml:space="preserve"><value>Name</value></data>
+  <data name="NewFolder" xml:space="preserve"><value>New folder</value></data>
+  <data name="NextFolder" xml:space="preserve"><value>Next folder</value></data>
+  <data name="NextSong" xml:space="preserve"><value>Next song</value></data>
+  <data name="NoCard" xml:space="preserve"><value>No card found</value></data>
+  <data name="NoFrenchVoice" xml:space="preserve"><value>No French voice is installed, so French words will sound wrong. Add one under Manage voices, then reopen this window.</value></data>
+  <data name="NoSpace" xml:space="preserve"><value>Not enough space on the card: {0} MB needed, {1} MB free. Remove some songs and save, then add the new ones.</value></data>
+  <data name="NoVoice" xml:space="preserve"><value>Windows has no voice installed. Add one in Settings &gt; Time &amp; language &gt; Speech.</value></data>
+  <data name="NotAdded" xml:space="preserve"><value>Not added: {0}. Only {1} files can be used.</value></data>
+  <data name="NotSaved" xml:space="preserve"><value>Not saved: {0}</value></data>
+  <data name="NotSavedYet" xml:space="preserve"><value>Not saved yet</value></data>
+  <data name="NowPositionFull" xml:space="preserve"><value>{0} of {1}  ·  {2}  ·  Volume {3}</value></data>
+  <data name="OpenVoiceSettings" xml:space="preserve"><value>Open voice settings</value></data>
+  <data name="Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Paused" xml:space="preserve"><value>Paused</value></data>
+  <data name="Play" xml:space="preserve"><value>Play</value></data>
+  <data name="PlayEarlier" xml:space="preserve"><value>Play this folder earlier</value></data>
+  <data name="PlayLater" xml:space="preserve"><value>Play this folder later</value></data>
+  <data name="PlayThisSong" xml:space="preserve"><value>Play this song</value></data>
+  <data name="Playing" xml:space="preserve"><value>Playing</value></data>
+  <data name="Position" xml:space="preserve"><value>Position in the song</value></data>
+  <data name="PreviousSong" xml:space="preserve"><value>Previous song</value></data>
+  <data name="RecordAgain" xml:space="preserve"><value>Record again</value></data>
+  <data name="RecordFirst" xml:space="preserve"><value>Record something first.</value></data>
+  <data name="RecordHint" xml:space="preserve"><value>Say what is in this folder. A 3 second countdown tells you when to speak.</value></data>
+  <data name="RecordStart" xml:space="preserve"><value>Start recording</value></data>
+  <data name="RecordStop" xml:space="preserve"><value>Stop</value></data>
+  <data name="Recorded" xml:space="preserve"><value>Recorded. Press play to check it, and cut the silence if needed.</value></data>
+  <data name="RecordingFailed" xml:space="preserve"><value>Recording failed: {0}</value></data>
+  <data name="Recovered" xml:space="preserve"><value>The last save was interrupted. Your songs are back on the card, but check their order and save again.</value></data>
+  <data name="Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="RemoveMany" xml:space="preserve"><value>Remove {0} songs from card</value></data>
+  <data name="RemoveOne" xml:space="preserve"><value>Remove from card</value></data>
+  <data name="Removing" xml:space="preserve"><value>Removing {0}</value></data>
+  <data name="Rename" xml:space="preserve"><value>Rename</value></data>
+  <data name="RenameFolder" xml:space="preserve"><value>Rename folder</value></data>
+  <data name="RenameSong" xml:space="preserve"><value>Rename song</value></data>
+  <data name="Replace" xml:space="preserve"><value>Replace</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="SaveAsk" xml:space="preserve"><value>Save your changes to the card?</value></data>
+  <data name="SaveInterrupted" xml:space="preserve"><value>An earlier save was interrupted. Reload the card first.</value></data>
+  <data name="SaveToCard" xml:space="preserve"><value>Save to card</value></data>
+  <data name="SavedOrderOk" xml:space="preserve"><value>Saved, and the order on the card is correct. Eject before you unplug it.</value></data>
+  <data name="SavedOrderUnknown" xml:space="preserve"><value>Saved, but the play order could not be confirmed. The card should be formatted as FAT32.</value></data>
+  <data name="Saving" xml:space="preserve"><value>Saving. Do not remove the card</value></data>
+  <data name="SayTitles" xml:space="preserve"><value>Also say every song title</value></data>
+  <data name="SimButtonsLocked" xml:space="preserve"><value>Buttons locked</value></data>
+  <data name="SimButtonsUnlocked" xml:space="preserve"><value>Buttons unlocked</value></data>
+  <data name="SimEmptyCard" xml:space="preserve"><value>Empty card</value></data>
+  <data name="SimHoldHeader" xml:space="preserve"><value>Hold 3 seconds</value></data>
+  <data name="SimIntro" xml:space="preserve"><value>Plays the folders as they are in the app now, saved or not.</value></data>
+  <data name="SimLockUnlock" xml:space="preserve"><value>Lock or unlock</value></data>
+  <data name="SimLocked" xml:space="preserve"><value>Locked</value></data>
+  <data name="SimLockedHelp" xml:space="preserve"><value>The buttons are locked. Hold play for 3 seconds to unlock them.</value></data>
+  <data name="SimLouder" xml:space="preserve"><value>Louder</value></data>
+  <data name="SimMinus" xml:space="preserve"><value>Minus</value></data>
+  <data name="SimMinusButton" xml:space="preserve"><value>Minus button</value></data>
+  <data name="SimMinusTip" xml:space="preserve"><value>Press: previous song. Hold 3 s: quieter</value></data>
+  <data name="SimNothing" xml:space="preserve"><value>There is nothing to play.</value></data>
+  <data name="SimNothingYet" xml:space="preserve"><value>There is nothing to play yet. Add songs first.</value></data>
+  <data name="SimOff" xml:space="preserve"><value>Off</value></data>
+  <data name="SimOffHelp" xml:space="preserve"><value>The player is off. Hold the power button for 3 seconds.</value></data>
+  <data name="SimOnOff" xml:space="preserve"><value>On or off</value></data>
+  <data name="SimPausePlay" xml:space="preserve"><value>Pause or play</value></data>
+  <data name="SimPeek" xml:space="preserve"><value>Show what is playing</value></data>
+  <data name="SimPeekOff" xml:space="preserve"><value>Hidden: listen like your child does</value></data>
+  <data name="SimPeekOn" xml:space="preserve"><value>Shown</value></data>
+  <data name="SimPlay" xml:space="preserve"><value>Play</value></data>
+  <data name="SimPlayButton" xml:space="preserve"><value>Play button</value></data>
+  <data name="SimPlayTip" xml:space="preserve"><value>Press: pause or play. Hold 3 s: lock or unlock</value></data>
+  <data name="SimPlus" xml:space="preserve"><value>Plus</value></data>
+  <data name="SimPlusButton" xml:space="preserve"><value>Plus button</value></data>
+  <data name="SimPlusTip" xml:space="preserve"><value>Press: next song. Hold 3 s: louder</value></data>
+  <data name="SimPower" xml:space="preserve"><value>Power</value></data>
+  <data name="SimPowerButton" xml:space="preserve"><value>Power button</value></data>
+  <data name="SimPowerTip" xml:space="preserve"><value>Press: next folder. Hold 3 s: on or off</value></data>
+  <data name="SimPressHeader" xml:space="preserve"><value>Press</value></data>
+  <data name="SimQuieter" xml:space="preserve"><value>Quieter</value></data>
+  <data name="SimSwitchedOff" xml:space="preserve"><value>Switched off</value></data>
+  <data name="SimSwitchedOn" xml:space="preserve"><value>Switched on</value></data>
+  <data name="SimTip" xml:space="preserve"><value>Use the four MAÏA buttons on screen</value></data>
+  <data name="SimTitle" xml:space="preserve"><value>Try it like the player</value></data>
+  <data name="SimVolume" xml:space="preserve"><value>Volume {0} of {1}</value></data>
+  <data name="SongActions" xml:space="preserve"><value>Song actions</value></data>
+  <data name="SongsInOrder" xml:space="preserve"><value>Songs in play order</value></data>
+  <data name="SongsMany" xml:space="preserve"><value>{0} songs</value></data>
+  <data name="SongsOne" xml:space="preserve"><value>{0} song</value></data>
+  <data name="Space" xml:space="preserve"><value>{0:0.0} GB free of {1:0.0} GB</value></data>
+  <data name="SpeakNow" xml:space="preserve"><value>Speak now.</value></data>
+  <data name="Speed" xml:space="preserve"><value>Speed</value></data>
+  <data name="SupportedFormats" xml:space="preserve"><value>MP3, M4A, AAC, WAV, FLAC and WMA</value></data>
+  <data name="TrimKeeps" xml:space="preserve"><value>Keeps {0:0.0} s to {1:0.0} s: {2:0.0} s of {3:0.0} s</value></data>
+  <data name="TypeFirst" xml:space="preserve"><value>Type what to say first.</value></data>
+  <data name="UndoAll" xml:space="preserve"><value>Undo all</value></data>
+  <data name="UndoAllAsk" xml:space="preserve"><value>Undo all changes?</value></data>
+  <data name="UndoAllChanges" xml:space="preserve"><value>Undo all changes</value></data>
+  <data name="UndoAllText" xml:space="preserve"><value>The list goes back to what is on the card now.</value></data>
+  <data name="UntickTip" xml:space="preserve"><value>Untick to skip this song without deleting it</value></data>
+  <data name="Untitled" xml:space="preserve"><value>Untitled</value></data>
+  <data name="UseIntro" xml:space="preserve"><value>Use this intro</value></data>
+  <data name="Voice" xml:space="preserve"><value>Voice</value></data>
+  <data name="VoiceIntro" xml:space="preserve"><value>Voice intro</value></data>
+  <data name="Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="VolumeOnPc" xml:space="preserve"><value>Volume on this PC</value></data>
+  <data name="WhatToSay" xml:space="preserve"><value>What to say</value></data>
+  <data name="WithIntro" xml:space="preserve"><value>{0}  ·  voice intro</value></data>
+</root>

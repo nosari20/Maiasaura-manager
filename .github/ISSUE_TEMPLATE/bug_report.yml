@@ -1,0 +1,20 @@
+name: Bug report / Signaler un problème
+description: English or French, as you prefer. En français ou en anglais.
+body:
+  - type: textarea
+    attributes:
+      label: What happened? / Que s'est-il passé ?
+      description: What you did, what you expected, and any message shown by the app.
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Where? / Où ?
+      options:
+        - In the app / Dans l'application
+        - On the player, after saving / Sur le lecteur, après l'enregistrement
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: App version and Windows version / Version de l'application et de Windows

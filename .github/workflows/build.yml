@@ -1,0 +1,57 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Test
+        run: dotnet test tests -c Release
+
+      - name: Build the exe
+        shell: pwsh
+        run: |
+          # A tag such as v1.2.0 sets the version of the exe.
+          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { @("-p:Version=$($env:GITHUB_REF_NAME.TrimStart('v'))") } else { @() }
+          dotnet publish src/App -c Release -o dist @version
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          New-Item release -ItemType Directory | Out-Null
+          Copy-Item 'dist/MAIASAURA Manager.exe' release/MAIASAURA-Manager.exe
+          $hash = (Get-FileHash release/MAIASAURA-Manager.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  MAIASAURA-Manager.exe" | Set-Content release/SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: MAIASAURA-Manager
+          path: release/
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: MAIASAURA-Manager
+          path: release
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes

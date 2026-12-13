@@ -1,0 +1,43 @@
+<UserControl
+    x:Class="MaiaManager.PlayerBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:MaiaManager">
+    <StackPanel>
+        <TextBlock x:Name="TitleText" Style="{StaticResource CaptionTextBlockStyle}" TextTrimming="CharacterEllipsis" Margin="8,0,8,2" />
+        <Grid ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Button x:Name="PreviousButton" Click="OnPrevious" Style="{StaticResource SubtleButton}"
+                    ToolTipService.ToolTip="{local:Str Key=PreviousSong}" AutomationProperties.Name="{local:Str Key=PreviousSong}">
+                <FontIcon Glyph="&#xE892;" FontSize="14" />
+            </Button>
+            <Button x:Name="PlayButton" Grid.Column="1" Click="OnPlayPause" AutomationProperties.Name="{local:Str Key=Play}">
+                <FontIcon x:Name="PlayIcon" Glyph="&#xE768;" FontSize="16" />
+            </Button>
+            <Button x:Name="NextButton" Grid.Column="2" Click="OnNext" Style="{StaticResource SubtleButton}"
+                    ToolTipService.ToolTip="{local:Str Key=NextSong}" AutomationProperties.Name="{local:Str Key=NextSong}">
+                <FontIcon Glyph="&#xE893;" FontSize="14" />
+            </Button>
+            <TextBlock x:Name="PositionText" Grid.Column="3" Text="0:00" MinWidth="36" VerticalAlignment="Center" TextAlignment="Right" />
+            <Slider x:Name="Seek" Grid.Column="4" VerticalAlignment="Center" StepFrequency="0.1" SmallChange="5" LargeChange="10"
+                    IsThumbToolTipEnabled="False" ValueChanged="OnSeek" AutomationProperties.Name="{local:Str Key=Position}" />
+            <TextBlock x:Name="LengthText" Grid.Column="5" Text="0:00" MinWidth="36" VerticalAlignment="Center" />
+            <Button Grid.Column="6" Style="{StaticResource SubtleButton}" ToolTipService.ToolTip="{local:Str Key=VolumeOnPc}" AutomationProperties.Name="{local:Str Key=Volume}">
+                <FontIcon Glyph="&#xE767;" FontSize="14" />
+                <Button.Flyout>
+                    <Flyout>
+                        <Slider x:Name="Volume" Width="180" Minimum="0" Maximum="100" Value="100" Header="{local:Str Key=VolumeOnPc}" ValueChanged="OnVolume" />
+                    </Flyout>
+                </Button.Flyout>
+            </Button>
+        </Grid>
+    </StackPanel>
+</UserControl>

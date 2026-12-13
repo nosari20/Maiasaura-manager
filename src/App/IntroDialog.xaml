@@ -1,0 +1,72 @@
+<ContentDialog
+    x:Class="MaiaManager.IntroDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:MaiaManager"
+    Style="{StaticResource DefaultContentDialogStyle}"
+    PrimaryButtonText="{local:Str Key=UseIntro}"
+    CloseButtonText="{local:Str Key=Cancel}"
+    DefaultButton="Primary"
+    PrimaryButtonClick="OnUse"
+    Closing="OnClosing">
+    <StackPanel Width="440" Spacing="12">
+        <RadioButtons x:Name="Mode" MaxColumns="3" SelectedIndex="0" SelectionChanged="OnMode">
+            <RadioButton Content="{local:Str Key=ModeVoice}" />
+            <RadioButton Content="{local:Str Key=ModeRecord}" />
+            <RadioButton Content="{local:Str Key=ModeFile}" />
+        </RadioButtons>
+
+        <StackPanel x:Name="SpeakPanel" Spacing="12">
+            <InfoBar x:Name="NoFrench" IsClosable="False" Severity="Informational"
+                     Message="{local:Str Key=NoFrenchVoice}">
+                <InfoBar.ActionButton>
+                    <HyperlinkButton Content="{local:Str Key=OpenVoiceSettings}" NavigateUri="ms-settings:speech" />
+                </InfoBar.ActionButton>
+            </InfoBar>
+            <TextBox x:Name="Words" Header="{local:Str Key=WhatToSay}" AcceptsReturn="True" TextWrapping="Wrap" MaxHeight="140" TextChanged="OnWords" />
+            <CheckBox x:Name="Titles" Content="{local:Str Key=SayTitles}" Click="OnTitles" />
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="140" />
+                </Grid.ColumnDefinitions>
+                <ComboBox x:Name="VoiceBox" Header="{local:Str Key=Voice}" HorizontalAlignment="Stretch" SelectionChanged="OnVoice" />
+                <Slider x:Name="Rate" Grid.Column="1" Header="{local:Str Key=Speed}" Minimum="0.6" Maximum="1.4" StepFrequency="0.1" Value="0.9"
+                        ValueChanged="OnRate" />
+            </Grid>
+        </StackPanel>
+
+        <StackPanel x:Name="RecordPanel" Spacing="12" Visibility="Collapsed">
+            <TextBlock x:Name="RecordHint" TextWrapping="Wrap" Text="{local:Str Key=RecordHint}" />
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                <Button x:Name="RecordButton" Content="{local:Str Key=RecordStart}" MinWidth="150" Click="OnRecord" />
+                <Ellipse x:Name="RecordDot" Width="14" Height="14" Fill="{ThemeResource SystemFillColorCriticalBrush}"
+                         VerticalAlignment="Center" Visibility="Collapsed" />
+                <TextBlock x:Name="RecordTime" Style="{StaticResource TitleTextBlockStyle}" VerticalAlignment="Center"
+                           AutomationProperties.LiveSetting="Assertive" />
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel x:Name="FilePanel" Spacing="12" Visibility="Collapsed">
+            <TextBlock x:Name="FileText" Text="{local:Str Key=FileExample}" TextWrapping="Wrap" />
+            <Button Content="{local:Str Key=ChooseFile}" Click="OnChooseFile" />
+        </StackPanel>
+
+        <StackPanel x:Name="TrimPanel" Visibility="Collapsed">
+            <TextBlock x:Name="TrimText" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Slider x:Name="TrimFrom" Header="{local:Str Key=CutStart}" StepFrequency="0.1" SmallChange="0.1" LargeChange="0.5"
+                        IsThumbToolTipEnabled="False" ValueChanged="OnTrim" />
+                <Slider x:Name="TrimTo" Grid.Column="1" Header="{local:Str Key=CutEnd}" StepFrequency="0.1" SmallChange="0.1" LargeChange="0.5"
+                        IsThumbToolTipEnabled="False" ValueChanged="OnTrim" />
+            </Grid>
+        </StackPanel>
+
+        <local:PlayerBar x:Name="Player" />
+        <TextBlock x:Name="Status" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
+    </StackPanel>
+</ContentDialog>
