@@ -50,7 +50,8 @@ public sealed class RealCardFs(string root) : ICardFs
         foreach (var part in full[top.Length..].Split(Path.DirectorySeparatorChar, StringSplitOptions.RemoveEmptyEntries))
         {
             at = Path.Combine(at, part);
-            if (IsLink(new DirectoryInfo(at))) throw new IOException(Strings.Get("NotOnCard", path));
+            // Windows drops a dot or space at the end of a path but not in its middle, so the check could look at another entry.
+            if (part[^1] is '.' or ' ' || IsLink(new DirectoryInfo(at))) throw new IOException(Strings.Get("NotOnCard", path));
         }
         return full;
     }

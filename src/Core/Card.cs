@@ -94,8 +94,8 @@ public sealed class Card(string root, ICardFs fs)
     private static bool IsSafe(Item? i)
     {
         if (i?.Staged is null || i.Final is null || !Regex.IsMatch(i.Staged, @"\A[mn][0-9]{5,9}\z")) return false;
-        // Windows drops dots and spaces at the end of a name, so ".. " could still mean "..".
-        if (i.Final.Split('\\', '/').Any(part => part.TrimEnd('.', ' ').Length == 0 || part.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0))
+        // Save never writes a name ending in a dot or space. Windows drops them, so ".. " could still mean "..".
+        if (i.Final.Split('\\', '/').Any(part => part.Length == 0 || part[^1] is '.' or ' ' || part.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0))
             return false;
         return i.IsDir || i.Final.EndsWith(".mp3", StringComparison.OrdinalIgnoreCase)
                        || i.Final.EndsWith(".mp0", StringComparison.OrdinalIgnoreCase);

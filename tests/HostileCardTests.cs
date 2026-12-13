@@ -37,10 +37,12 @@ public sealed class HostileCardTests : IDisposable
 
     private void Link(string name)
     {
-        _links.Add(Path.Combine(CardDir, name));
-        Process.Start(new ProcessStartInfo("cmd.exe", $"/c mklink /J \"{Path.Combine(CardDir, name)}\" \"{Outside}\"")
+        var made = Path.Combine(_temp, "link");
+        Process.Start(new ProcessStartInfo("cmd.exe", $"/c mklink /J \"{made}\" \"{Outside}\"")
             { CreateNoWindow = true, RedirectStandardOutput = true })!.WaitForExit();
-        Assert.True(Directory.Exists(Path.Combine(CardDir, name)));
+        var link = @"\\?\" + Path.Combine(CardDir, name); // this prefix keeps a dot or space at the end of the name
+        Directory.Move(@"\\?\" + made, link);
+        _links.Add(link);
     }
 
     private string[] OutsideFiles() => Directory.GetFileSystemEntries(Outside).Select(f => Path.GetFileName(f)).ToArray();
@@ -148,5 +150,18 @@ public sealed class HostileCardTests : IDisposable
         Assert.Equal("a", File.ReadAllText(Path.Combine(CardDir, "New", "renamed.mp3")));
         Assert.Equal("b", File.ReadAllText(Path.Combine(_temp, "removed", "Songs", "b.mp3")));
         Assert.Equal(2, Directory.GetFileSystemEntries(CardDir).Length);
+    }
+
+    [Theory, InlineData("Linked "), InlineData("Linked.")]
+    public void Link_cannot_hide_behind_a_name_windows_shortens(string name)
+    {
+        Link(name);
+        Directory.CreateDirectory(Path.Combine(Outside, "sub"));
+        Assert.ThrowsAny<IOException>(() => new RealCardFs(CardDir).WriteText(Path.Combine(CardDir, name, "sub", "evil.mp3"), "evil"));
+
+        Journal(("m00000", $@"{name}\sub\evil.mp3", false));
+        File.WriteAllText(Path.Combine(StagingDir, "m00000"), "evil");
+        Assert.Throws<InvalidDataException>(() => Card.Open(CardDir).Recover());
+        Assert.Empty(Directory.GetFileSystemEntries(Path.Combine(Outside, "sub")));
     }
 }
