@@ -21,6 +21,8 @@
     <SelfContained>true</SelfContained>
     <EnableMsixTooling>true</EnableMsixTooling>
     <PublishSingleFile>true</PublishSingleFile>
+    <!-- With the default name, taken from the exe, the app crashes at startup once the exe is renamed. -->
+    <ProjectPriFileName>resources.pri</ProjectPriFileName>
     <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <PublishTrimmed>false</PublishTrimmed>

@@ -34,6 +34,23 @@ jobs:
           $hash = (Get-FileHash release/MAIASAURA-Manager.exe -Algorithm SHA256).Hash.ToLower()
           "$hash  MAIASAURA-Manager.exe`n" | Set-Content release/SHA256SUMS.txt -NoNewline
 
+      - name: Check that the exe opens, under any name
+        shell: pwsh
+        run: |
+          New-Item check, card -ItemType Directory | Out-Null
+          foreach ($name in 'MAIASAURA-Manager.exe', 'MAIASAURA-Manager (1).exe') {
+            Copy-Item release/MAIASAURA-Manager.exe "check/$name"
+            $app = Start-Process (Resolve-Path "check/$name") -ArgumentList '--folder', "`"$PWD/card`"" -PassThru
+            $null = $app.Handle # keeps the exit code readable
+            for ($i = 0; $i -lt 120 -and -not $app.HasExited -and $app.MainWindowHandle -eq 0; $i++) { Start-Sleep -Milliseconds 500; $app.Refresh() }
+            Start-Sleep 5
+            $app.Refresh()
+            if ($app.HasExited) { throw "$name closed at startup with code $($app.ExitCode)" }
+            if ($app.MainWindowHandle -eq 0) { $app.Kill(); throw "$name did not open a window" }
+            "$name opens"
+            $app.Kill()
+          }
+
       - uses: actions/upload-artifact@v7
         with:
           name: MAIASAURA-Manager
