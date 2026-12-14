@@ -26,13 +26,13 @@ jobs:
         shell: pwsh
         run: |
           # A tag such as v1.2.0 sets the version of the exe.
-          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { @("-p:Version=$($env:GITHUB_REF_NAME.TrimStart('v'))") } else { @() }
+          $version = @(if ($env:GITHUB_REF_TYPE -eq 'tag') { "-p:Version=$($env:GITHUB_REF_NAME.TrimStart('v'))" })
           dotnet publish src/App -c Release -o dist @version
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           New-Item release -ItemType Directory | Out-Null
           Copy-Item 'dist/MAIASAURA Manager.exe' release/MAIASAURA-Manager.exe
           $hash = (Get-FileHash release/MAIASAURA-Manager.exe -Algorithm SHA256).Hash.ToLower()
-          "$hash  MAIASAURA-Manager.exe" | Set-Content release/SHA256SUMS.txt
+          "$hash  MAIASAURA-Manager.exe`n" | Set-Content release/SHA256SUMS.txt -NoNewline
 
       - uses: actions/upload-artifact@v7
         with:
